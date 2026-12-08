@@ -107,6 +107,20 @@ function openRecord(record) {
   const relatedCase=document.createElement("p");
   relatedCase.id="record-related-case";
   const relatedCases={
+    "32014L0053":[
+      {
+        title:"法国 iPhone 12 A2403 撤市决定（欧盟委员会，2025年8月19日）",
+        url:"https://eur-lex.europa.eu/eli/dec_impl/2025/1760/oj",
+        summary:"欧盟委员会依据《无线电设备指令》第41(1)条认定法国的撤市措施有正当理由。在未运行可使设备持续处于贴身检测状态的修正软件时，该型号不符合第3(1)(a)条的健康与安全基本要求。",
+      },
+    ],
+    "32011L0065":[
+      {
+        title:"电动磨脚器撤市（Safety Gate A12/03506/24，2025年4月7日公布）",
+        url:"https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10092265",
+        summary:"瑞典通报该产品电缆塑料中的铅、DEHP、DBP 和短链氯化石蜡超限，涉及 RoHS 指令和《持久性有机污染物条例》。通报记录的措施是经销商将产品撤出市场。",
+      },
+    ],
     "32016R0679":[
       {
         title:"Planet49（C-673/17，2019年10月1日）",
