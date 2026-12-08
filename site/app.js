@@ -480,5 +480,49 @@ ui.next.addEventListener("click",()=>{page+=1;render();});
 ui["folder-select"].addEventListener("change",()=>{page=1;render();});
 ui["new-folder"].addEventListener("click",()=>{const name=prompt("收藏文件夹名称")?.trim();if(name&&!folders.includes(name)){folders.push(name);persist();folderOptions();}});
 ui["save-note"].addEventListener("click",()=>{if(!selectedRecord)return;favorites[selectedRecord.id]={folder:ui["record-folder"].value||folders[0],note:ui["record-note"].value};if(persist()){ui["record-dialog"].close();render();}});
+async function loadAcademicArticles() {
+  const container = document.querySelector(".topic-placeholder");
+  if (!container) return;
+  container.classList.remove("topic-placeholder");
+  container.setAttribute("aria-live", "polite");
+  container.textContent = "正在载入学术文章";
+
+  try {
+    const response = await fetch("./data/academic-articles.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const articles = await response.json();
+    const entries = articles.map(({ title, author, publisher, publishedDate, url, relevance }) => {
+      const target = new URL(url);
+      if (target.protocol !== "https:" && target.protocol !== "http:") {
+        throw new Error("Invalid article URL");
+      }
+
+      const article = document.createElement("article");
+      const heading = document.createElement("h3");
+      const link = document.createElement("a");
+      link.href = target.href;
+      link.textContent = title;
+      heading.append(link);
+
+      const metadata = document.createElement("p");
+      const date = document.createElement("time");
+      date.dateTime = publishedDate;
+      date.textContent = publishedDate;
+      metadata.append(author + " · " + publisher + " · ", date);
+
+      const summary = document.createElement("p");
+      summary.textContent = relevance;
+      article.append(heading, metadata, summary);
+      return article;
+    });
+
+    container.replaceChildren(...entries);
+    if (!entries.length) container.textContent = "暂无学术文章";
+  } catch {
+    container.textContent = "学术文章暂不可用";
+  }
+}
+
 showModule(activeView,departmentView,false);
 loadSnapshot();
+loadAcademicArticles();
