@@ -213,7 +213,8 @@ with sync_playwright() as p:
     fill("celex-number", "32023R1669")
     rows.locator(".record-detail").click()
     expect(dialog).to_be_visible()
-    expect(related_case).to_have_count(0)
+    expect(related_case).to_have_text("本站暂未收录这部法规的关联判例或执法案例。")
+    expect(related_case.get_by_role("link")).to_have_count(0)
     dialog.get_by_role("button", name="关闭").click()
 
     reset()
