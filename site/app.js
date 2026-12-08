@@ -106,8 +106,8 @@ function openRecord(record) {
   ui["record-depts"].textContent="关联业务："+record.departments.map(id=>taxonomy.departments.find(d=>d.id===id)?.label??id).join("、");
   const relatedCase=document.createElement("p");
   relatedCase.id="record-related-case";
-  if(record.id==="32016R0679"){
-    const cases=[
+  const relatedCases={
+    "32016R0679":[
       {
         title:"Planet49（C-673/17，2019年10月1日）",
         url:"https://infocuria.curia.europa.eu/tabs/redirect/juris/liste.jsf?language=en&num=C-673%2F17",
@@ -123,8 +123,18 @@ function openRecord(record) {
         url:"https://infocuria.curia.europa.eu/tabs/redirect/juris/liste.jsf?num=C-311%2F18",
         summary:"欧盟法院宣告欧盟—美国隐私盾充分性决定无效，并确认当时的标准合同条款决定有效。使用标准合同条款跨境传输个人数据时，须评估接收国能否提供实质等同的保护。无法确保所需保护时，应暂停或终止传输。",
       },
-    ];
-    relatedCase.append("关联判例：");
+    ],
+    "32022R1925":[
+      {
+        title:"Apple App Store 外部购买引导（欧盟委员会，2025年4月23日）",
+        url:"https://digital-strategy.ec.europa.eu/en/news/commission-finds-apple-and-meta-breach-digital-markets-act",
+        summary:"欧盟委员会认定，Apple 限制 App Store 开发者免费向用户告知商店外的替代优惠、引导用户获取这些优惠并完成购买，违反《数字市场法案》第5(4)条，并处以5亿欧元罚款。链接为欧盟委员会公告。",
+      },
+    ],
+  };
+  const cases=relatedCases[record.id];
+  if(cases){
+    relatedCase.append(record.id==="32016R0679"?"关联判例：":"关联执法案例：");
     for(const entry of cases){
       if(entry!==cases[0])relatedCase.append(document.createElement("br"));
       const link=document.createElement("a");
