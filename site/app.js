@@ -107,12 +107,28 @@ function openRecord(record) {
   const relatedCase=document.createElement("p");
   relatedCase.id="record-related-case";
   if(record.id==="32016R0679"){
-    const link=document.createElement("a");
-    link.href="https://infocuria.curia.europa.eu/tabs/redirect/juris/liste.jsf?language=en&num=C-673%2F17";
-    link.target="_blank";
-    link.rel="noopener noreferrer";
-    link.textContent="Planet49（C-673/17，2019年10月1日）";
-    relatedCase.append("关联判例：",link,"。欧盟法院结合《电子隐私指令》第5(3)条及GDPR的同意规则指出，预先勾选的复选框不能构成存取 Cookie 的有效同意。");
+    const cases=[
+      {
+        title:"Planet49（C-673/17，2019年10月1日）",
+        url:"https://infocuria.curia.europa.eu/tabs/redirect/juris/liste.jsf?language=en&num=C-673%2F17",
+        summary:"欧盟法院结合《电子隐私指令》第5(3)条及GDPR的同意规则指出，预先勾选的复选框不能构成存取 Cookie 的有效同意。",
+      },
+      {
+        title:"Meta Platforms（C-252/21，2023年7月4日）",
+        url:"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A62021CJ0252",
+        summary:"欧盟法院指出，成员国竞争主管机关在认定滥用市场支配地位确有必要时，可以审查有关个人数据处理是否符合GDPR，并须与有关数据保护监管机构履行真诚合作义务。",
+      },
+    ];
+    relatedCase.append("关联判例：");
+    for(const entry of cases){
+      if(entry!==cases[0])relatedCase.append(document.createElement("br"));
+      const link=document.createElement("a");
+      link.href=entry.url;
+      link.target="_blank";
+      link.rel="noopener noreferrer";
+      link.textContent=entry.title;
+      relatedCase.append(link,"。",entry.summary);
+    }
   }
   document.getElementById(relatedCase.id)?.remove();
   if(relatedCase.hasChildNodes())ui["record-depts"].after(relatedCase);
