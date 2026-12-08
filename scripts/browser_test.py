@@ -202,7 +202,7 @@ with sync_playwright() as p:
     expect(dialog).to_be_visible()
     related_case = dialog.locator("#record-related-case")
     expect(related_case).to_contain_text("预先勾选的复选框不能构成存取 Cookie 的有效同意")
-    case_link = related_case.get_by_role("link", name=re.compile(r"Planet49.*C-673/17"))
+    case_link = related_case.get_by_role("link", name="Planet49（C-673/17，2019年10月1日）", exact=True)
     expect(case_link).to_have_attribute(
         "href",
         "https://infocuria.curia.europa.eu/tabs/redirect/juris/liste.jsf?language=en&num=C-673%2F17",
