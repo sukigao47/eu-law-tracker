@@ -104,6 +104,18 @@ function openRecord(record) {
   ui["record-name"].textContent=record.titleZh;
   ui["record-en"].textContent=record.title;
   ui["record-depts"].textContent="关联业务："+record.departments.map(id=>taxonomy.departments.find(d=>d.id===id)?.label??id).join("、");
+  const relatedCase=document.createElement("p");
+  relatedCase.id="record-related-case";
+  if(record.id==="32016R0679"){
+    const link=document.createElement("a");
+    link.href="https://infocuria.curia.europa.eu/tabs/redirect/juris/liste.jsf?language=en&num=C-673%2F17";
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    link.textContent="Planet49（C-673/17，2019年10月1日）";
+    relatedCase.append("关联判例：",link,"。欧盟法院结合《电子隐私指令》第5(3)条及GDPR的同意规则指出，预先勾选的复选框不能构成存取 Cookie 的有效同意。");
+  }
+  document.getElementById(relatedCase.id)?.remove();
+  if(relatedCase.hasChildNodes())ui["record-depts"].after(relatedCase);
   folderOptions();ui["record-folder"].value=favorites[record.id]?.folder||folders[0];
   ui["record-note"].value=favorites[record.id]?.note||"";
   ui["record-dialog"].showModal();
