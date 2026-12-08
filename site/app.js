@@ -130,11 +130,35 @@ function openRecord(record) {
         url:"https://digital-strategy.ec.europa.eu/en/news/commission-finds-apple-and-meta-breach-digital-markets-act",
         summary:"欧盟委员会认定，Apple 限制 App Store 开发者免费向用户告知商店外的替代优惠、引导用户获取这些优惠并完成购买，违反《数字市场法案》第5(4)条，并处以5亿欧元罚款。链接为欧盟委员会公告。",
       },
+      {
+        title:"Meta「同意或付费」模式（欧盟委员会，2025年4月23日）",
+        url:"https://digital-strategy.ec.europa.eu/en/news/commission-finds-apple-and-meta-breach-digital-markets-act",
+        summary:"欧盟委员会认定，Meta 当时的二选一模式没有提供使用较少个人数据但服务等同的选项，违反《数字市场法案》第5(2)条，并处以2亿欧元罚款。链接为欧盟委员会公告。",
+      },
+    ],
+    "32022R2065":[
+      {
+        title:"X 平台透明度案（欧盟委员会，2025年12月5日）",
+        url:"https://digital-strategy.ec.europa.eu/en/news/commission-fines-x-eu120-million-under-digital-services-act",
+        summary:"欧盟委员会认定 X 的蓝色认证标记设计、广告资料库及研究人员访问公开数据的安排违反《数字服务法案》，并处以1.2亿欧元罚款。",
+      },
+      {
+        title:"Zalando 诉欧盟委员会（T-348/23，2025年9月3日）",
+        url:"https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A62023TJ0348",
+        summary:"欧盟普通法院驳回 Zalando 针对其被指定为超大型在线平台的撤销之诉。Zalando 随后提起上诉（C-724/25 P）。",
+      },
+    ],
+    "32006R1907":[
+      {
+        title:"FCD 和 FMB（C-106/14，2015年9月10日）",
+        url:"https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A62014CJ0106",
+        summary:"欧盟法院解释了 REACH 第7(2)条和第33条。对于由多个物品组成的产品，应按仍符合物品定义的各组成物品判断高度关注物质的0.1%重量阈值。",
+      },
     ],
   };
   const cases=relatedCases[record.id];
   if(cases){
-    relatedCase.append(record.id==="32016R0679"?"关联判例：":"关联执法案例：");
+    relatedCase.append("关联判例与执法案例：");
     for(const entry of cases){
       if(entry!==cases[0])relatedCase.append(document.createElement("br"));
       const link=document.createElement("a");
@@ -144,6 +168,8 @@ function openRecord(record) {
       link.textContent=entry.title;
       relatedCase.append(link,"。",entry.summary);
     }
+  } else if(/^[3][0-9]{4}[RL]/.test(record.id) && Object.hasOwn(LAW_ALIASES,record.id)){
+    relatedCase.append("本站暂未收录这部法规的关联判例或执法案例。");
   }
   document.getElementById(relatedCase.id)?.remove();
   if(relatedCase.hasChildNodes())ui["record-depts"].after(relatedCase);
