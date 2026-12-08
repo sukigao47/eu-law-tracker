@@ -43,7 +43,7 @@ with sync_playwright() as p:
     page.locator("#source-back").click()
     page.locator("#nav-laws").click()
     expect(page.locator("#nav-search")).to_have_count(0)
-    expect(page.locator("#topics-title")).to_have_text("最新专题")
+    expect(page.locator("#topics-title")).to_have_text("学术专题")
     page.evaluate("window.__moduleNavigationMarker = true")
     page.locator("#nav-laws").click()
     assert page.evaluate("window.__moduleNavigationMarker === true"), "Navigation reloaded the document"
