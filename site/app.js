@@ -118,6 +118,11 @@ function openRecord(record) {
         url:"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A62021CJ0252",
         summary:"欧盟法院指出，成员国竞争主管机关在认定滥用市场支配地位确有必要时，可以审查有关个人数据处理是否符合GDPR，并须与有关数据保护监管机构履行真诚合作义务。",
       },
+      {
+        title:"Schrems II（C-311/18，2020年7月16日）",
+        url:"https://infocuria.curia.europa.eu/tabs/redirect/juris/liste.jsf?num=C-311%2F18",
+        summary:"欧盟法院宣告欧盟—美国隐私盾充分性决定无效，并确认当时的标准合同条款决定有效。使用标准合同条款跨境传输个人数据时，须评估接收国能否提供实质等同的保护。无法确保所需保护时，应暂停或终止传输。",
+      },
     ];
     relatedCase.append("关联判例：");
     for(const entry of cases){
