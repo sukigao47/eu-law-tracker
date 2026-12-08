@@ -483,7 +483,12 @@ ui.filters.addEventListener("reset",()=>{queueMicrotask(()=>{updateActSubtypeOpt
 updateActSubtypeOptions();
 ui.search.addEventListener("input",()=>{if(!sortExplicit)ui.sort.value=defaultSort();page=1;render();});
 ui.filters.addEventListener("input",()=>{page=1;render();});
-ui.filters.addEventListener("change",()=>{page=1;render();});
+ui.filters.addEventListener("change",event=>{
+  // Text filters already render on input. Rendering again on blur can replace the button being clicked.
+  if(event.target.type==="text"||event.target.type==="search")return;
+  page=1;
+  render();
+});
 ui.sort.addEventListener("change",()=>{sortExplicit=true;page=1;render();});
 ui["clear-button"].addEventListener("click",()=>{ui.filters.reset();if(departmentView)ui.department.value=departmentView;sortExplicit=false;ui.sort.value=defaultSort();page=1;render();ui.search.focus();});
 ui["recent-button"].addEventListener("click",async()=>{if(homeView){navigateModule("laws");return;}ui.filters.reset();if(departmentView)ui.department.value=departmentView;sortExplicit=false;ui.sort.value=defaultSort();page=1;await loadSnapshot(true);ui.catalog.scrollIntoView({behavior:"smooth",block:"start"});});
