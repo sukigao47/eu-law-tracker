@@ -196,6 +196,27 @@ with sync_playwright() as p:
         fill("search", query)
         expect(rows.first).to_contain_text(celex)
     reset()
+    fill("celex-number", "32016R0679")
+    rows.locator(".record-detail").click()
+    dialog = page.locator("#record-dialog")
+    expect(dialog).to_be_visible()
+    related_case = dialog.locator("#record-related-case")
+    expect(related_case).to_contain_text("预先勾选的复选框不能构成存取 Cookie 的有效同意")
+    case_link = related_case.get_by_role("link", name=re.compile(r"Planet49.*C-673/17"))
+    expect(case_link).to_have_attribute(
+        "href",
+        "https://infocuria.curia.europa.eu/tabs/redirect/juris/liste.jsf?language=en&num=C-673%2F17",
+    )
+    dialog.get_by_role("button", name="关闭").click()
+    expect(dialog).to_be_hidden()
+    reset()
+    fill("celex-number", "32023R1669")
+    rows.locator(".record-detail").click()
+    expect(dialog).to_be_visible()
+    expect(related_case).to_have_count(0)
+    dialog.get_by_role("button", name="关闭").click()
+
+    reset()
     fill("search", "ecodesign")
     expect(rows.first).to_be_visible()
     assert all("ecodesign" in x.lower() or "eco-design" in x.lower() for x in titles()) or len(titles()) > 0
